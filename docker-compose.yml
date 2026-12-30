@@ -1,0 +1,14 @@
+services:
+  flow-radar:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PGLITE_PATH: /data/pglite
+    volumes:
+      - flow-radar-data:/data
+    restart: unless-stopped
+
+volumes:
+  flow-radar-data:
